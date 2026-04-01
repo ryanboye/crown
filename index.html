@@ -224,29 +224,38 @@ h1 {
   margin-bottom: 16px;
 }
 @media (max-width: 600px) {
-  .panels { grid-template-columns: 1fr; }
+  /* Grid */
   .cell { width: 28px; height: 28px; font-size: 13px; }
   .cell.crown::after { font-size: 14px; }
-  h1 { font-size: 1.5em; }
-  .grid-coords-top, .grid-coords-bottom {
-    grid-template-columns: repeat(11, 28px);
-  }
+  .grid-coords-top, .grid-coords-bottom { grid-template-columns: repeat(11, 28px); }
   .coord-label { font-size: 7px; }
   .coord-label-row { height: 28px; font-size: 7px; }
   .grid-coords-left { margin-right: 2px; }
   .grid-wrapper { overflow-x: auto; -webkit-overflow-scrolling: touch; }
   .bid-tooltip { font-size: 8px; top: -18px; }
   .timer-text { font-size: 8px !important; }
+
+  /* Layout */
   .container { padding: 8px; }
+  h1 { font-size: 1.5em; }
+  .status-bar { font-size: 0.95em; padding: 8px; }
+  .panels { grid-template-columns: 1fr; }
+  .col-left, .col-center, .col-right { min-height: 0; }
+
+  /* FIXED HEIGHT panels — prevent layout shifts from new content */
+  .player-balance { height: 160px; overflow-y: auto; }
+  .player-balance > div { min-height: 0; }
+  .event-log { height: 180px; overflow-y: auto; font-size: 0.78em; }
+  .panel { height: 140px; overflow-y: auto; }
+  .leaderboard { height: 120px; overflow-y: auto; }
+  .history-panel { height: 160px; overflow-y: auto; }
+
+  /* Balance cards */
   .balance-card { padding: 6px; }
   .balance-card .bal-name { font-size: 0.85em; }
   .balance-card .bal-stats { font-size: 0.75em; }
-  .event-log { max-height: 200px; font-size: 0.78em; overflow-y: auto; }
-  .player-balance { max-height: 180px; overflow-y: auto; }
-  .history-panel { max-height: 200px; overflow-y: auto; }
-  .panel { max-height: 200px; overflow-y: auto; }
-  .leaderboard { max-height: 150px; overflow-y: auto; }
-  .col-left, .col-center, .col-right { min-height: 0; }
+
+  /* Replay */
   .replay-section { margin-top: 12px; }
   .replay-controls { padding: 10px; }
   .replay-controls h2 { font-size: 0.9em; margin-bottom: 6px; }
@@ -256,11 +265,10 @@ h1 {
   .replay-turn-label { font-size: 0.85em; width: 100%; text-align: center; margin-top: 4px; }
   .replay-progress { height: 8px; margin-top: 4px; }
   .replay-bids { font-size: 0.78em; margin-top: 6px; }
-  .past-games { padding: 10px; }
+  .past-games { padding: 10px; height: 180px; overflow-y: auto; }
   .past-games h2 { font-size: 0.9em; }
   .past-game-row { padding: 8px; font-size: 0.8em; flex-wrap: wrap; gap: 4px; }
   .past-game-meta { width: 100%; }
-  .status-bar { font-size: 0.95em; padding: 8px; }
 }
 .panel {
   background: #2a2622;
